@@ -1,10 +1,10 @@
 {
   "generator": "will-neofetch-v1",
-  "version": "eb88f3bf",
+  "version": "b0a885c9",
   "assets": {
-    "desktopDark": "agent-console-eb88f3bf-dark.svg",
-    "desktopLight": "agent-console-eb88f3bf-light.svg",
-    "mobileDark": "agent-console-eb88f3bf-mobile-dark.svg",
-    "mobileLight": "agent-console-eb88f3bf-mobile-light.svg"
+    "desktopDark": "agent-console-b0a885c9-dark.svg",
+    "desktopLight": "agent-console-b0a885c9-light.svg",
+    "mobileDark": "agent-console-b0a885c9-mobile-dark.svg",
+    "mobileLight": "agent-console-b0a885c9-mobile-light.svg"
   }
 }
