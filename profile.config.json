@@ -1,0 +1,115 @@
+{
+  "$schema": "./profile.schema.json",
+  "profile": {
+    "name": "Will Yashar",
+    "username": "Donutking20",
+    "headline": "Investor, Founder & Systems Builder",
+    "affiliation": "Yashar Family Investments",
+    "location": "Bay Area + Pittsburgh",
+    "status": "Building MarketMatch + investing",
+    "about": [
+      "I invest family capital across public and private markets and build the operating systems around those decisions.",
+      "I also co-founded MarketMatch Technologies, where automotive data and AI turn fragmented listings into actionable inventory signals."
+    ]
+  },
+  "research": {
+    "primary": "Capital Allocation",
+    "direction": "Owner-minded investing and operations",
+    "themes": "Public markets / venture / AI systems",
+    "narrative": "I care about who gets paid, where margin comes from, what breaks first, and whether the work compounds after the obvious story is gone. That applies equally to investments, software, and operating a company."
+  },
+  "focus": [
+    {
+      "name": "Yashar Family Investments",
+      "description": "Long-horizon ownership across public markets and select private opportunities."
+    },
+    {
+      "name": "MarketMatch",
+      "description": "Automotive pricing and inventory intelligence for dealership sourcing decisions."
+    },
+    {
+      "name": "Applied AI Systems",
+      "description": "Practical agents and software that turn messy information into accountable action."
+    }
+  ],
+  "projects": [
+    {
+      "name": "MarketMatch",
+      "url": "https://marketmatchtechnologies.com/",
+      "homepage": "https://willyashar.com/projects/marketmatch",
+      "focus": "Automotive pricing intelligence",
+      "summary": "AI-assisted inventory sourcing for dealerships, backed by automated pricing pipelines and proprietary automotive data feeds.",
+      "heroLabel": "Company build"
+    },
+    {
+      "name": "willyashar.com",
+      "url": "https://willyashar.com/",
+      "homepage": "https://willyashar.com/projects",
+      "focus": "Operating record and portfolio",
+      "summary": "A source-backed record of company building, investing, hardware work, and the systems behind it.",
+      "heroLabel": "Public record"
+    },
+    {
+      "name": "FPV Drones",
+      "url": "https://willyashar.com/projects/fpv",
+      "homepage": "https://willyashar.com/projects/fpv",
+      "focus": "Hardware, controls, field diagnostics",
+      "summary": "Years of scratch-built FPV systems: carbon fiber, electronics, video, tuning, flight, crashes, and repair.",
+      "heroLabel": "Hardware practice"
+    },
+    {
+      "name": "YFI",
+      "url": "https://willyashar.com/projects/private-investments",
+      "homepage": "https://willyashar.com/projects/private-investments",
+      "focus": "Public and private investments",
+      "summary": "The capital-allocation lane: select private opportunities, public-market positions, hedging, and risk discipline.",
+      "heroLabel": "Investment office"
+    }
+  ],
+  "techStack": [
+    "Python",
+    "TypeScript",
+    "Next.js",
+    "SQL",
+    "Tailwind CSS",
+    "GitHub Actions"
+  ],
+  "links": [
+    {
+      "label": "Website",
+      "value": "willyashar.com",
+      "url": "https://willyashar.com/",
+      "logo": "googlechrome",
+      "color": "B8923B"
+    },
+    {
+      "label": "LinkedIn",
+      "value": "willyashar",
+      "url": "https://www.linkedin.com/in/willyashar",
+      "logo": "linkedin",
+      "color": "0A66C2"
+    },
+    {
+      "label": "X",
+      "value": "@willyashar",
+      "url": "https://x.com/willyashar",
+      "logo": "x",
+      "color": "111111"
+    },
+    {
+      "label": "GitHub",
+      "value": "Donutking20",
+      "url": "https://github.com/Donutking20",
+      "logo": "github",
+      "color": "24292F"
+    }
+  ],
+  "activity": {
+    "enabled": false,
+    "limit": 6
+  },
+  "appearance": {
+    "palette": "solar"
+  },
+  "footer": "Owner-minded work across capital, companies, and systems."
+}
