@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1180" height="560" viewBox="0 0 1180 560" role="img" aria-labelledby="title description">
 <title id="title">Will Yashar — GitHub profile</title>
-<desc id="description">A neofetch-style profile card with an ASCII portrait, profile details, contact links, and GitHub stats.</desc>
+<desc id="description">A neofetch-style profile card with an ASCII portrait and contact links.</desc>
 <style>
   .mono, .row, .section, .ascii { font-family: Consolas, Menlo, 'DejaVu Sans Mono', monospace; }
   .row { font-size: 14px; white-space: pre; }
   .section { font-size: 14px; font-weight: 700; white-space: pre; }
-  .ascii { font-size: 7.2px; letter-spacing: -0.15px; fill: #24292f; }
+  .ascii { font-size: 7.2px; letter-spacing: -0.15px; fill: #c9d1d9; }
   text, tspan { white-space: pre; }
 </style>
-<rect x="0.5" y="0.5" width="1179" height="559" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="0.5" y="0.5" width="1179" height="559" rx="12" fill="#0d1117" stroke="#30363d"/>
 <text class="ascii"><tspan x="42" y="50.00" xml:space="preserve">                                     ...:::...........                                    </tspan>
 <tspan x="42" y="57.35" xml:space="preserve">                              .:-::-=*#*#%%##***++++===-.                                 </tspan>
 <tspan x="42" y="64.70" xml:space="preserve">                           .:-=+**#**#####%%%%%%%%#**++++-.                               </tspan>
@@ -75,21 +75,9 @@
 <tspan x="42" y="513.05" xml:space="preserve">@@@@@@%%%%%%%%%%%%%%%%%%%%%@%##%%%%%%%%@+=@*###%%%#**##=-=-+@%#%%%%#%%#%@%%%%%%@@@%%%%%%@%</tspan>
 <tspan x="42" y="520.40" xml:space="preserve">@@@@@%%%%%%%%%%%%%%%%%%%%%%@@#%%%%%%%%%@*-%#*#%%#######=---+%%%%%%%%##%%%%%%%%%@@@%%%%%%@%</tspan>
 <tspan x="42" y="527.75" xml:space="preserve">@@@@@%%%%%%%%%%%%%%%%%%%%%%%@%#%%%##%%%@#-%#%%#%%*#%%%#===-=#%#%%%%%%##%%%%%%%%@@%%%%%%%%%</tspan></text>
-<text x="505" y="55" class="section"><tspan fill="#0969da">will@yashar</tspan><tspan fill="#57606a"> ─────────────────────────────────────────────────────</tspan></text>
-<text x="505" y="84" class="row"><tspan fill="#953800">Role:</tspan><tspan fill="#57606a"> ······················· </tspan><tspan fill="#0a3069">Principal, Yashar Family Investments</tspan></text>
-<text x="505" y="107" class="row"><tspan fill="#953800">Building:</tspan><tspan fill="#57606a"> ······························· </tspan><tspan fill="#0a3069">MarketMatch Technologies</tspan></text>
-<text x="505" y="130" class="row"><tspan fill="#953800">Focus:</tspan><tspan fill="#57606a"> ····················· </tspan><tspan fill="#0a3069">Public markets / venture / AI systems</tspan></text>
-<text x="505" y="153" class="row"><tspan fill="#953800">Base:</tspan><tspan fill="#57606a"> ······································ </tspan><tspan fill="#0a3069">Bay Area + Pittsburgh</tspan></text>
-<text x="505" y="176" class="row"><tspan fill="#953800">Uptime:</tspan><tspan fill="#57606a"> ······························· </tspan><tspan fill="#0a3069">7 years, 6 months, 19 days</tspan></text>
-<text x="505" y="218" class="section"><tspan fill="#0969da">Stack</tspan><tspan fill="#57606a"> ───────────────────────────────────────────────────────────</tspan></text>
-<text x="505" y="247" class="row"><tspan fill="#953800">Languages:</tspan><tspan fill="#57606a"> ······················ </tspan><tspan fill="#0a3069">Python, TypeScript, Next.js, SQL</tspan></text>
-<text x="505" y="270" class="row"><tspan fill="#953800">Focus:</tspan><tspan fill="#57606a"> ····················· </tspan><tspan fill="#0a3069">Public markets / venture / AI systems</tspan></text>
-<text x="505" y="293" class="row"><tspan fill="#953800">Lanes:</tspan><tspan fill="#57606a"> ·· </tspan><tspan fill="#0a3069">Yashar Family Investments, MarketMatch, Applied AI Systems</tspan></text>
-<text x="505" y="335" class="section"><tspan fill="#0969da">Contact</tspan><tspan fill="#57606a"> ─────────────────────────────────────────────────────────</tspan></text>
-<text x="505" y="364" class="row"><tspan fill="#953800">Website:</tspan><tspan fill="#57606a"> ·········································· </tspan><tspan fill="#0a3069">willyashar.com</tspan></text>
-<text x="505" y="387" class="row"><tspan fill="#953800">LinkedIn:</tspan><tspan fill="#57606a"> ············································· </tspan><tspan fill="#0a3069">willyashar</tspan></text>
-<text x="505" y="410" class="row"><tspan fill="#953800">X:</tspan><tspan fill="#57606a"> ··················································· </tspan><tspan fill="#0a3069">@willyashar</tspan></text>
-<text x="505" y="452" class="section"><tspan fill="#0969da">GitHub Stats</tspan><tspan fill="#57606a"> ────────────────────────────────────────────────────</tspan></text>
-<text x="505" y="481" class="row"><tspan fill="#953800">Repos:</tspan><tspan fill="#57606a"> ··············· </tspan><tspan fill="#0a3069">3</tspan><tspan fill="#57606a">   │   </tspan><tspan fill="#953800">Stars:</tspan><tspan fill="#57606a"> ············· </tspan><tspan fill="#0a3069">0</tspan></text>
-<text x="505" y="504" class="row"><tspan fill="#953800">Commits:</tspan><tspan fill="#57606a"> ············ </tspan><tspan fill="#0a3069">150</tspan><tspan fill="#57606a">   │   </tspan><tspan fill="#953800">Followers:</tspan><tspan fill="#57606a"> ········· </tspan><tspan fill="#0a3069">0</tspan></text>
+<text x="505" y="220" class="section"><tspan fill="#58a6ff">Contact</tspan><tspan fill="#8b949e"> ─────────────────────────────────────────────────────────</tspan></text>
+<text x="505" y="260" class="row"><tspan fill="#ffa657">Website:</tspan><tspan fill="#8b949e"> ·········································· </tspan><tspan fill="#a5d6ff">willyashar.com</tspan></text>
+<text x="505" y="290" class="row"><tspan fill="#ffa657">LinkedIn:</tspan><tspan fill="#8b949e"> ············································· </tspan><tspan fill="#a5d6ff">willyashar</tspan></text>
+<text x="505" y="320" class="row"><tspan fill="#ffa657">X:</tspan><tspan fill="#8b949e"> ··················································· </tspan><tspan fill="#a5d6ff">@willyashar</tspan></text>
+<text x="505" y="350" class="row"><tspan fill="#ffa657">GitHub:</tspan><tspan fill="#8b949e"> ·············································· </tspan><tspan fill="#a5d6ff">Donutking20</tspan></text>
 </svg>

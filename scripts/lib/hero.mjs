@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import sharp from "sharp";
 import { clamp, escapeXml } from "./xml.mjs";
 
-const GENERATOR_VERSION = "will-neofetch-v1";
+const GENERATOR_VERSION = "will-neofetch-v3-contact-only";
 const WIDTH = 1180;
 const HEIGHT = 560;
 const PORTRAIT = {
@@ -127,42 +127,23 @@ function sectionSvg(title, y, colors) {
   return `<text x="505" y="${y}" class="section"><tspan fill="${colors.section}">${escapeXml(title)}</tspan><tspan fill="${colors.muted}"> ${rule}</tspan></text>`;
 }
 
-function statsSvg(stats, y, colors) {
-  return `<text x="505" y="${y}" class="row"><tspan fill="${colors.key}">Repos:</tspan><tspan fill="${colors.muted}"> ··············· </tspan><tspan fill="${colors.value}">${escapeXml(stats.repos)}</tspan><tspan fill="${colors.muted}">   │   </tspan><tspan fill="${colors.key}">Stars:</tspan><tspan fill="${colors.muted}"> ············· </tspan><tspan fill="${colors.value}">${escapeXml(stats.stars)}</tspan></text>
-<text x="505" y="${y + 23}" class="row"><tspan fill="${colors.key}">Commits:</tspan><tspan fill="${colors.muted}"> ············ </tspan><tspan fill="${colors.value}">${escapeXml(stats.commits)}</tspan><tspan fill="${colors.muted}">   │   </tspan><tspan fill="${colors.key}">Followers:</tspan><tspan fill="${colors.muted}"> ········· </tspan><tspan fill="${colors.value}">${escapeXml(stats.followers)}</tspan></text>`;
-}
-
 function firstLink(config, label) {
   return config.links.find((link) => link.label.toLowerCase() === label.toLowerCase())?.value || "";
 }
 
 function createCardSvg(config, colors, portrait) {
   const ascii = createAsciiTspans(portrait, PORTRAIT);
-  const handle = `${config.profile.name.split(" ")[0].toLowerCase()}@yashar`;
-  const stack = config.techStack.slice(0, 4).join(", ");
-  const lanes = config.focus.slice(0, 3).map((item) => item.name).join(", ");
   const lines = [
-    sectionSvg(handle, 55, colors),
-    rowSvg("Role", config.profile.headline, 84, colors),
-    rowSvg("Building", `${config.projects[0].name} Technologies`, 107, colors),
-    rowSvg("Focus", config.research.themes, 130, colors),
-    rowSvg("Base", config.profile.location, 153, colors),
-    rowSvg("Uptime", config.githubStats.uptime, 176, colors),
-    sectionSvg("Stack", 218, colors),
-    rowSvg("Languages", stack, 247, colors),
-    rowSvg("Focus", config.research.themes, 270, colors),
-    rowSvg("Lanes", lanes, 293, colors),
-    sectionSvg("Contact", 335, colors),
-    rowSvg("Website", firstLink(config, "Website"), 364, colors),
-    rowSvg("LinkedIn", firstLink(config, "LinkedIn"), 387, colors),
-    rowSvg("X", firstLink(config, "X"), 410, colors),
-    sectionSvg("GitHub Stats", 452, colors),
-    statsSvg(config.githubStats, 481, colors)
+    sectionSvg("Contact", 220, colors),
+    rowSvg("Website", firstLink(config, "Website"), 260, colors),
+    rowSvg("LinkedIn", firstLink(config, "LinkedIn"), 290, colors),
+    rowSvg("X", firstLink(config, "X"), 320, colors),
+    rowSvg("GitHub", firstLink(config, "GitHub"), 350, colors)
   ].join("\n");
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-labelledby="title description">
 <title id="title">${escapeXml(config.profile.name)} — GitHub profile</title>
-<desc id="description">A neofetch-style profile card with an ASCII portrait, profile details, contact links, and GitHub stats.</desc>
+<desc id="description">A neofetch-style profile card with an ASCII portrait and contact links.</desc>
 <style>
   .mono, .row, .section, .ascii { font-family: Consolas, Menlo, 'DejaVu Sans Mono', monospace; }
   .row { font-size: 14px; white-space: pre; }
