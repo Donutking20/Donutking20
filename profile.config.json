@@ -3,7 +3,7 @@
   "profile": {
     "name": "Will Yashar",
     "username": "Donutking20",
-    "headline": "Investor, Founder & Systems Builder",
+    "headline": "Principal, Yashar Family Investments",
     "affiliation": "Yashar Family Investments",
     "location": "Bay Area + Pittsburgh",
     "status": "Building MarketMatch + investing",
@@ -107,6 +107,13 @@
   "activity": {
     "enabled": false,
     "limit": 6
+  },
+  "githubStats": {
+    "uptime": "7 years, 6 months, 19 days",
+    "repos": 3,
+    "stars": 0,
+    "commits": 150,
+    "followers": 0
   },
   "appearance": {
     "palette": "solar"

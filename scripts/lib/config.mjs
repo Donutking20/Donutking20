@@ -78,6 +78,11 @@ export function validateConfig(config) {
 
   assert(config.activity && typeof config.activity.enabled === "boolean", "activity.enabled must be true or false.");
   assert(Number.isInteger(config.activity.limit) && config.activity.limit >= 1 && config.activity.limit <= 10, "activity.limit must be between 1 and 10.");
+  assert(config.githubStats && typeof config.githubStats === "object", "githubStats is required.");
+  assertText(config.githubStats.uptime, "githubStats.uptime", 40);
+  for (const key of ["repos", "stars", "commits", "followers"]) {
+    assert(Number.isInteger(config.githubStats[key]) && config.githubStats[key] >= 0, `githubStats.${key} must be a non-negative integer.`);
+  }
   assert(["signal", "ocean", "solar"].includes(config.appearance?.palette), "appearance.palette must be signal, ocean, or solar.");
   assertText(config.footer, "footer", 120);
 

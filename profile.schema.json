@@ -3,7 +3,7 @@
   "title": "GitHub Profile Agent Console Configuration",
   "type": "object",
   "additionalProperties": false,
-  "required": ["profile", "research", "focus", "projects", "techStack", "links", "activity", "appearance", "footer"],
+  "required": ["profile", "research", "focus", "projects", "techStack", "links", "activity", "githubStats", "appearance", "footer"],
   "properties": {
     "$schema": { "type": "string" },
     "profile": {
@@ -98,6 +98,18 @@
       "properties": {
         "enabled": { "type": "boolean" },
         "limit": { "type": "integer", "minimum": 1, "maximum": 10 }
+      }
+    },
+    "githubStats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uptime", "repos", "stars", "commits", "followers"],
+      "properties": {
+        "uptime": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "repos": { "type": "integer", "minimum": 0 },
+        "stars": { "type": "integer", "minimum": 0 },
+        "commits": { "type": "integer", "minimum": 0 },
+        "followers": { "type": "integer", "minimum": 0 }
       }
     },
     "appearance": {
