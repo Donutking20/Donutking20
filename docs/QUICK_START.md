@@ -7,6 +7,7 @@ You need:
 - A GitHub account.
 - Node.js 20 or newer.
 - Git.
+- Chafa 1.14 or newer (`sudo apt-get install chafa` on Ubuntu or `brew install chafa` on macOS).
 - A head-to-torso PNG with a genuinely transparent background.
 
 Your source portrait should ideally be at least 1200 pixels tall, well lit, and separated cleanly from the background.
