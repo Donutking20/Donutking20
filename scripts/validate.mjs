@@ -48,6 +48,8 @@ try {
       const svg = await readFile(assetPath, "utf8");
       assert(svg.startsWith("<svg") && svg.endsWith("</svg>"), `${assetName} is not a complete SVG document.`);
       assert(!svg.includes("${"), `${assetName} contains an unresolved template expression.`);
+      assert(!/<image\b/.test(svg), `${assetName} embeds a raster image instead of text-based ASCII art.`);
+      assert(svg.includes('class="ascii"'), `${assetName} is missing its ASCII text portrait.`);
       assert(readme.includes(assetName), `README.md does not reference ${assetName}.`);
     }
   }

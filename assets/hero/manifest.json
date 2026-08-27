@@ -1,10 +1,10 @@
 {
-  "generator": "will-chafa-character-art-v2",
-  "version": "217d2c29",
+  "generator": "will-andrew-style-ascii-v3",
+  "version": "8d80d7d8",
   "assets": {
-    "desktopDark": "agent-console-217d2c29-dark.svg",
-    "desktopLight": "agent-console-217d2c29-light.svg",
-    "mobileDark": "agent-console-217d2c29-mobile-dark.svg",
-    "mobileLight": "agent-console-217d2c29-mobile-light.svg"
+    "desktopDark": "agent-console-8d80d7d8-dark.svg",
+    "desktopLight": "agent-console-8d80d7d8-light.svg",
+    "mobileDark": "agent-console-8d80d7d8-mobile-dark.svg",
+    "mobileLight": "agent-console-8d80d7d8-mobile-light.svg"
   }
 }

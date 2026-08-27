@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,'Liberation Mono',monospace" width="985px" height="530px" viewBox="0 0 985 530" font-size="16px" role="img" aria-labelledby="title description">
+<title id="title">Will Yashar — contact</title>
+<desc id="description">A hand-retouched ASCII portrait of Will Yashar beside his contact links.</desc>
+<style>
+@font-face {
+  src: local('Consolas'), local('Consolas Bold');
+  font-family: 'ConsolasFallback';
+  font-display: swap;
+  -webkit-size-adjust: 109%;
+  size-adjust: 109%;
+}
+.key { fill: #953800; }
+.value { fill: #0a3069; }
+.connector { fill: #8c959f; }
+text, tspan { white-space: pre; }
+</style>
+<rect width="985" height="530" fill="#f6f8fa" rx="15"/>
+<text x="15" y="50" fill="#24292f" class="ascii">
+<tspan x="15" y="50" xml:space="preserve">               ,|jk%HWWHHM%j;&apos;</tspan>
+<tspan x="15" y="70" xml:space="preserve">            |kMWNNNN@@@@N@NBWH%|</tspan>
+<tspan x="15" y="90" xml:space="preserve">           |WBN@@@@@NBBBBN@@NNNW;</tspan>
+<tspan x="15" y="110" xml:space="preserve">           |WN@@@NBHMMHWWBN@@@NN%</tspan>
+<tspan x="15" y="130" xml:space="preserve">           ,B@@NMkjjjjkk%MHWN@@@k</tspan>
+<tspan x="15" y="150" xml:space="preserve">            H$$Hjjk%%kk%MMMMH@$@,</tspan>
+<tspan x="15" y="170" xml:space="preserve">            &apos;B@kHBNNW%%HBNBWMW@H</tspan>
+<tspan x="15" y="190" xml:space="preserve">             |H||k%%k||k%%kjj%H,</tspan>
+<tspan x="15" y="210" xml:space="preserve">             ,jjj%MkkMMMMkkM%kkj</tspan>
+<tspan x="15" y="230" xml:space="preserve">              ,jkMMMHMMMHMMM%;</tspan>
+<tspan x="15" y="250" xml:space="preserve">               &apos;kkkk%MMM%%%%|</tspan>
+<tspan x="15" y="270" xml:space="preserve">            ;|kHkj%kk%%%%%%%k,</tspan>
+<tspan x="15" y="290" xml:space="preserve">      ,jk%HBBBBNM;kMHHHHM%%%%NWHMk|,</tspan>
+<tspan x="15" y="310" xml:space="preserve"> ,|j%MHWBNNNBBNBNk;j%MMM%%k|kNNBNNNBHk|</tspan>
+<tspan x="15" y="330" xml:space="preserve">HWWWWWBBNNNNBNNBNBj;|k%M%j|jkW@BBNNNNNN</tspan>
+<tspan x="15" y="350" xml:space="preserve">WBBBBNNNNNNNNNNBBNMkMBNBWW%jj%@NNNNN@@N</tspan>
+<tspan x="15" y="370" xml:space="preserve">BN@NBBNNNNNNNNNBBNW%kMHBB%kj|k@NNN@@@@@</tspan>
+<tspan x="15" y="390" xml:space="preserve">NN@NBBNNNNNNNNNNNNBjkMHWNMjj|k@NNNN@@@@</tspan>
+<tspan x="15" y="410" xml:space="preserve">NN@@NNNNNNNNNNNNNNN%kHBBHWkj;kNNNNNN@@@</tspan>
+<tspan x="15" y="430" xml:space="preserve">N@@$@NNNNNBNNNNNNN@HjMWWBWM|;kNNN@NN@@@</tspan>
+</text>
+<text x="450" y="160" fill="#24292f">
+<tspan x="450" y="160">- Contact</tspan> -——————————————————————————————-—-
+<tspan x="450" y="210" class="connector">. </tspan><tspan class="key">Website</tspan>:<tspan class="connector"> ....................... </tspan><tspan class="value">willyashar.com</tspan>
+<tspan x="450" y="240" class="connector">. </tspan><tspan class="key">LinkedIn</tspan>:<tspan class="connector"> ........................ </tspan><tspan class="value">willyashar</tspan>
+<tspan x="450" y="270" class="connector">. </tspan><tspan class="key">X</tspan>:<tspan class="connector"> ................................. </tspan><tspan class="value">@willyashar</tspan>
+<tspan x="450" y="300" class="connector">. </tspan><tspan class="key">GitHub</tspan>:<tspan class="connector"> ........................... </tspan><tspan class="value">Donutking20</tspan>
+</text>
+</svg>
