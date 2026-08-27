@@ -2,44 +2,34 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import sharp from "sharp";
-import { clamp, escapeXml } from "./xml.mjs";
+import { escapeXml } from "./xml.mjs";
 
-const GENERATOR_VERSION = "will-neofetch-v3-contact-only";
+const GENERATOR_VERSION = "will-visual-showcase-v1";
 const WIDTH = 1180;
-const HEIGHT = 560;
-const PORTRAIT = {
-  columns: 90,
-  rows: 66,
-  x: 42,
-  y: 50,
-  lineHeight: 7.35,
-  fontSize: 7.2
-};
+const HEIGHT = 500;
 
 const THEMES = {
   dark: {
-    background: "#0d1117",
-    border: "#30363d",
-    primary: "#c9d1d9",
-    muted: "#8b949e",
-    key: "#ffa657",
-    value: "#a5d6ff",
-    section: "#58a6ff",
-    added: "#3fb950",
-    deleted: "#f85149",
-    portrait: "#c9d1d9"
+    backgroundStart: "#0b0f14",
+    backgroundEnd: "#121a23",
+    border: "#2b3642",
+    primary: "#f3f5f7",
+    muted: "#8e9aa8",
+    accent: "#d7b46a",
+    rule: "#364452",
+    halo: "#315a78",
+    shadow: "#000000"
   },
   light: {
-    background: "#ffffff",
-    border: "#d0d7de",
-    primary: "#24292f",
-    muted: "#57606a",
-    key: "#953800",
-    value: "#0a3069",
-    section: "#0969da",
-    added: "#1a7f37",
-    deleted: "#cf222e",
-    portrait: "#24292f"
+    backgroundStart: "#f5f7fa",
+    backgroundEnd: "#ffffff",
+    border: "#d7dde5",
+    primary: "#17202a",
+    muted: "#687585",
+    accent: "#9a6b24",
+    rule: "#cbd3dc",
+    halo: "#b9d3e4",
+    shadow: "#52606d"
   }
 };
 
@@ -55,105 +45,62 @@ async function validatePortrait(sourceBuffer, sourcePath) {
   }
 }
 
-async function samplePortrait(sourceBuffer, columns, rows) {
-  const trimOptions = { background: { r: 0, g: 0, b: 0, alpha: 0 }, threshold: 8 };
-  const resizeOptions = { fit: "fill", kernel: sharp.kernel.lanczos3 };
-  const luminancePipeline = sharp(sourceBuffer)
+async function preparePortrait(sourceBuffer) {
+  return sharp(sourceBuffer)
     .ensureAlpha()
-    .trim(trimOptions)
-    .flatten({ background: "#FFFFFF" })
-    .greyscale()
-    .normalise()
-    .gamma(1.05)
-    .sharpen()
-    .resize(columns, rows, resizeOptions)
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-  const alphaPipeline = sharp(sourceBuffer)
-    .ensureAlpha()
-    .trim(trimOptions)
-    .extractChannel("alpha")
-    .resize(columns, rows, resizeOptions)
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-  const [{ data: luminance, info }, { data: alpha }] = await Promise.all([luminancePipeline, alphaPipeline]);
-  const pixels = Buffer.alloc(luminance.length);
-
-  for (let index = 0; index < luminance.length; index += 1) {
-    const opacity = alpha[index] / 255;
-    pixels[index] = Math.round(255 - opacity * (255 - luminance[index]));
-  }
-
-  return { pixels, width: info.width, height: info.height };
-}
-
-function createAsciiTspans({ pixels, width, height }, placement) {
-  const characters = " .:-=+*#%@";
-  const rows = [];
-
-  for (let row = 0; row < height; row += 1) {
-    let line = "";
-    for (let column = 0; column < width; column += 1) {
-      const index = row * width + column;
-      const pixel = pixels[index];
-      const left = pixels[row * width + Math.max(column - 1, 0)];
-      const right = pixels[row * width + Math.min(column + 1, width - 1)];
-      const above = pixels[Math.max(row - 1, 0) * width + column];
-      const below = pixels[Math.min(row + 1, height - 1) * width + column];
-      const darkness = (255 - pixel) / 255;
-      const edge = (Math.abs(right - left) + Math.abs(below - above)) / 510;
-      if (darkness < 0.045 && edge < 0.04) {
-        line += " ";
-        continue;
-      }
-      const ink = clamp(darkness * 1.02 + edge * 0.5 - 0.025, 0, 1);
-      line += characters[Math.round(ink * (characters.length - 1))];
-    }
-
-    rows.push(`<tspan x="${placement.x}" y="${(placement.y + row * placement.lineHeight).toFixed(2)}" xml:space="preserve">${escapeXml(line)}</tspan>`);
-  }
-
-  return rows.join("\n");
-}
-
-function rowSvg(key, value, y, colors, totalCharacters = 66) {
-  const label = `${key}:`;
-  const dots = "·".repeat(Math.max(2, totalCharacters - label.length - String(value).length - 2));
-  return `<text x="505" y="${y}" class="row"><tspan fill="${colors.key}">${escapeXml(label)}</tspan><tspan fill="${colors.muted}"> ${dots} </tspan><tspan fill="${colors.value}">${escapeXml(value)}</tspan></text>`;
-}
-
-function sectionSvg(title, y, colors) {
-  const rule = "─".repeat(Math.max(8, 66 - title.length - 2));
-  return `<text x="505" y="${y}" class="section"><tspan fill="${colors.section}">${escapeXml(title)}</tspan><tspan fill="${colors.muted}"> ${rule}</tspan></text>`;
+    .trim({ background: { r: 0, g: 0, b: 0, alpha: 0 }, threshold: 8 })
+    .resize({ width: 430, height: 468, fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .png({ compressionLevel: 9 })
+    .toBuffer();
 }
 
 function firstLink(config, label) {
   return config.links.find((link) => link.label.toLowerCase() === label.toLowerCase())?.value || "";
 }
 
-function createCardSvg(config, colors, portrait) {
-  const ascii = createAsciiTspans(portrait, PORTRAIT);
-  const lines = [
-    sectionSvg("Contact", 220, colors),
-    rowSvg("Website", firstLink(config, "Website"), 260, colors),
-    rowSvg("LinkedIn", firstLink(config, "LinkedIn"), 290, colors),
-    rowSvg("X", firstLink(config, "X"), 320, colors),
-    rowSvg("GitHub", firstLink(config, "GitHub"), 350, colors)
+function contactRow(label, value, y, colors) {
+  return `<text x="620" y="${y}" class="label" fill="${colors.muted}">${escapeXml(label.toUpperCase())}</text>
+<text x="620" y="${y + 27}" class="value" fill="${colors.primary}">${escapeXml(value)}</text>`;
+}
+
+function createCardSvg(config, colors, portraitBase64) {
+  const contacts = [
+    contactRow("Website", firstLink(config, "Website"), 185, colors),
+    contactRow("LinkedIn", firstLink(config, "LinkedIn"), 255, colors),
+    contactRow("X", firstLink(config, "X"), 325, colors),
+    contactRow("GitHub", firstLink(config, "GitHub"), 395, colors)
   ].join("\n");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-labelledby="title description">
-<title id="title">${escapeXml(config.profile.name)} — GitHub profile</title>
-<desc id="description">A neofetch-style profile card with an ASCII portrait and contact links.</desc>
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-labelledby="title description">
+<title id="title">${escapeXml(config.profile.name)} — contact</title>
+<desc id="description">A portrait of ${escapeXml(config.profile.name)} beside links to his website, LinkedIn, X, and GitHub.</desc>
+<defs>
+  <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="${colors.backgroundStart}"/>
+    <stop offset="1" stop-color="${colors.backgroundEnd}"/>
+  </linearGradient>
+  <radialGradient id="portraitHalo" cx="50%" cy="46%" r="58%">
+    <stop offset="0" stop-color="${colors.halo}" stop-opacity="0.30"/>
+    <stop offset="0.62" stop-color="${colors.halo}" stop-opacity="0.08"/>
+    <stop offset="1" stop-color="${colors.halo}" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="portraitShadow" x="-30%" y="-20%" width="160%" height="160%">
+    <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="${colors.shadow}" flood-opacity="0.28"/>
+  </filter>
+</defs>
 <style>
-  .mono, .row, .section, .ascii { font-family: Consolas, Menlo, 'DejaVu Sans Mono', monospace; }
-  .row { font-size: 14px; white-space: pre; }
-  .section { font-size: 14px; font-weight: 700; white-space: pre; }
-  .ascii { font-size: ${PORTRAIT.fontSize}px; letter-spacing: -0.15px; fill: ${colors.portrait}; }
-  text, tspan { white-space: pre; }
+  .heading, .label, .value { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  .heading { font-size: 18px; font-weight: 650; letter-spacing: 5px; }
+  .label { font-size: 11px; font-weight: 650; letter-spacing: 2.4px; }
+  .value { font-size: 22px; font-weight: 520; letter-spacing: 0.2px; }
 </style>
-<rect x="0.5" y="0.5" width="1179" height="559" rx="12" fill="${colors.background}" stroke="${colors.border}"/>
-<text class="ascii">${ascii}</text>
-${lines}
+<rect x="0.5" y="0.5" width="1179" height="499" rx="16" fill="url(#background)" stroke="${colors.border}"/>
+<ellipse cx="258" cy="248" rx="245" ry="232" fill="url(#portraitHalo)"/>
+<image x="44" y="20" width="430" height="468" preserveAspectRatio="xMidYMid meet" filter="url(#portraitShadow)" href="data:image/png;base64,${portraitBase64}" xlink:href="data:image/png;base64,${portraitBase64}"/>
+<line x1="550" y1="96" x2="550" y2="424" stroke="${colors.rule}" stroke-width="1"/>
+<text x="620" y="120" class="heading" fill="${colors.accent}">CONTACT</text>
+<line x1="620" y1="142" x2="1120" y2="142" stroke="${colors.rule}" stroke-width="1"/>
+${contacts}
 </svg>`;
 }
 
@@ -168,7 +115,7 @@ async function cleanOldAssets(outputDirectory, currentFiles) {
 export async function generateHeroAssets({ config, sourcePath, outputDirectory }) {
   const sourceBuffer = await readFile(sourcePath);
   await validatePortrait(sourceBuffer, sourcePath);
-  const portrait = await samplePortrait(sourceBuffer, PORTRAIT.columns, PORTRAIT.rows);
+  const portrait = await preparePortrait(sourceBuffer);
   const version = createHash("sha256")
     .update(GENERATOR_VERSION)
     .update(JSON.stringify(config))
@@ -181,8 +128,9 @@ export async function generateHeroAssets({ config, sourcePath, outputDirectory }
     mobileDark: `agent-console-${version}-mobile-dark.svg`,
     mobileLight: `agent-console-${version}-mobile-light.svg`
   };
-  const dark = createCardSvg(config, THEMES.dark, portrait);
-  const light = createCardSvg(config, THEMES.light, portrait);
+  const portraitBase64 = portrait.toString("base64");
+  const dark = createCardSvg(config, THEMES.dark, portraitBase64);
+  const light = createCardSvg(config, THEMES.light, portraitBase64);
 
   await mkdir(outputDirectory, { recursive: true });
   await Promise.all([
