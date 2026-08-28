@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,'Liberation Mono',monospace" width="1100px" height="530px" viewBox="0 0 1100 530" font-size="16px" role="img" aria-labelledby="title description">
+<title id="title">Will Yashar — contact</title>
+<desc id="description">Will's selected option 3 dark ASCII portrait beside his contact links.</desc>
+<style>
+@font-face {
+  src: local('Consolas'), local('Consolas Bold');
+  font-family: 'ConsolasFallback';
+  font-display: swap;
+  -webkit-size-adjust: 109%;
+  size-adjust: 109%;
+}
+.key { fill: #ffa657; }
+.value { fill: #a5d6ff; }
+.connector { fill: #616e7f; }
+.ascii { font-size: 14px; }
+text, tspan { white-space: pre; }
+</style>
+<rect width="1100" height="530" fill="#161b22" rx="15"/>
+<text x="15" y="42" fill="#c9d1d9" class="ascii">
+<tspan x="15" y="42" xml:space="preserve">                                &apos;&apos;</tspan>
+<tspan x="15" y="58" xml:space="preserve">                        ,||;|jjjkj||||||jkkkk|,</tspan>
+<tspan x="15" y="74" xml:space="preserve">                     ,|j%M%k%kj||;;;;;;;||jk%MMj,</tspan>
+<tspan x="15" y="90" xml:space="preserve">                &apos;&apos;,;j%j|;;;,;;;;,,&apos;&apos;&apos;,,,,,;;;jjkkj;,</tspan>
+<tspan x="15" y="106" xml:space="preserve">               ,||jjjj|,&apos;&apos;,&apos;,,,,,,,,,,,;,&apos;,,;;;;||jj|,</tspan>
+<tspan x="15" y="122" xml:space="preserve">               |kj|;|;,,&apos;&apos;&apos;&apos;&apos;,,,;|j|;|||;;,&apos;&apos;,,;;;;|||&apos;</tspan>
+<tspan x="15" y="138" xml:space="preserve">              &apos;j|||;,&apos;&apos;&apos;,,,,,,,;||||;;;;;;;,,,,,;;;;|;,</tspan>
+<tspan x="15" y="154" xml:space="preserve">              ,kk|;,&apos;&apos;&apos;&apos;&apos;&apos;&apos;,,;|jjkkj||;;;,,,,,,,,,,,;|;&apos;</tspan>
+<tspan x="15" y="170" xml:space="preserve">              &apos;jk|,,&apos;&apos;&apos;&apos;,,;|k%MMMMM%%kkj|;;,,,,,,,,,,,|&apos;</tspan>
+<tspan x="15" y="186" xml:space="preserve">               |j;,,&apos;&apos;,|jk%MHHHHHHMMM%%%kkj||;;,&apos;&apos;,,,,;</tspan>
+<tspan x="15" y="202" xml:space="preserve">               ,|;,&apos;&apos;&apos;;kMHHHWWHHHHHHMMMM%%%kkj|,&apos;&apos;&apos;&apos;&apos;;,</tspan>
+<tspan x="15" y="218" xml:space="preserve">               &apos;|,&apos;&apos;&apos;&apos;|MWWBBBWWWHHHHHHHHHHMMM%k;&apos;&apos;&apos;&apos;,;&apos;</tspan>
+<tspan x="15" y="234" xml:space="preserve">                ,&apos;&apos;&apos;&apos;&apos;%BWHH%kkkk%MMMM%kj||jjk%Mk&apos;.&apos;&apos;,;</tspan>
+<tspan x="15" y="250" xml:space="preserve">                 ,&apos;&apos;.;H%j|;,,,;|jk%%kj|;,,,;||j%|.&apos;&apos;,,</tspan>
+<tspan x="15" y="266" xml:space="preserve">                 &apos;,&apos;&apos;%Hk|;,,,;;|j%HH%j|;,,;;;|k%M,,;;&apos;</tspan>
+<tspan x="15" y="282" xml:space="preserve">                  ,|,MWWHM%kkk%MHWBBH%%%%k%%MHHHH;|%,</tspan>
+<tspan x="15" y="298" xml:space="preserve">                  ,k|HBBNBWWWHHWWBBBWHMMMMHWWWWWH%kk&apos;</tspan>
+<tspan x="15" y="314" xml:space="preserve">                  ,HHHBBWWHM%kMHM%MM%%%%%kk%MHHHHMH%</tspan>
+<tspan x="15" y="330" xml:space="preserve">                   MNWHMM%kjkMWM%jjjjjk%M%kjk%MMMHW|</tspan>
+<tspan x="15" y="346" xml:space="preserve">                   ,j%HMMkjkMHMM%kkkkkk%%%kkjkMMk|;</tspan>
+<tspan x="15" y="362" xml:space="preserve">                     &apos;kWHM%k|;jkk%%%%kkk|;jkk%Mk&apos;</tspan>
+<tspan x="15" y="378" xml:space="preserve">                      &apos;%HHMMHMMM%%%%%%kk%M%%%%%,</tspan>
+<tspan x="15" y="394" xml:space="preserve">                       &apos;kMMHHHHM%kkkkk%%MMM%%%|</tspan>
+<tspan x="15" y="410" xml:space="preserve">                    &apos;&apos;,,%HMMMHHHHMMMMMMMMM%%%M;</tspan>
+<tspan x="15" y="426" xml:space="preserve">               &apos;,,;;||||BWH%kMHHHHMMMMMM%kkMH%k&apos;&apos;&apos;</tspan>
+<tspan x="15" y="442" xml:space="preserve">       .&apos;,,,;;|;|||||||;WNWH%kkjjjkkjjjjk%MMM|H;;|;;,,&apos;&apos;</tspan>
+<tspan x="15" y="458" xml:space="preserve">    &apos;,;jkkjj|;;;|;;|||;;jNBWMM%kjjjjjkk%MMM%%HBk&apos;||||||;;;,&apos;</tspan>
+<tspan x="15" y="474" xml:space="preserve">&apos;,;|jkkkjj|;;;;;;;||;;;;,MNBWHM%%kkkk%%MM%k%WWW%,,||;;;;;;;;</tspan>
+<tspan x="15" y="490" xml:space="preserve">kkkkkjj||;;,,;;;;||;;;;;;;WBBWHM%kkkk%%kk%MWWWW%|&apos;;|;;;;;;;;</tspan>
+</text>
+<text x="570" y="160" fill="#c9d1d9">
+<tspan x="570" y="160">- Contact</tspan> -——————————————————————————————-—-
+<tspan x="570" y="210" class="connector">. </tspan><tspan class="key">Website</tspan>:<tspan class="connector"> ....................... </tspan><tspan class="value">willyashar.com</tspan>
+<tspan x="570" y="240" class="connector">. </tspan><tspan class="key">LinkedIn</tspan>:<tspan class="connector"> ........................ </tspan><tspan class="value">willyashar</tspan>
+<tspan x="570" y="270" class="connector">. </tspan><tspan class="key">X</tspan>:<tspan class="connector"> ................................. </tspan><tspan class="value">@willyashar</tspan>
+<tspan x="570" y="300" class="connector">. </tspan><tspan class="key">GitHub</tspan>:<tspan class="connector"> ........................... </tspan><tspan class="value">Donutking20</tspan>
+</text>
+</svg>

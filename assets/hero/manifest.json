@@ -1,10 +1,10 @@
 {
-  "generator": "will-andrew-style-ascii-v3",
-  "version": "8d80d7d8",
+  "generator": "will-ascii-option-3-dark-v1",
+  "version": "be4cc688",
   "assets": {
-    "desktopDark": "agent-console-8d80d7d8-dark.svg",
-    "desktopLight": "agent-console-8d80d7d8-light.svg",
-    "mobileDark": "agent-console-8d80d7d8-mobile-dark.svg",
-    "mobileLight": "agent-console-8d80d7d8-mobile-light.svg"
+    "desktopDark": "agent-console-be4cc688-dark.svg",
+    "desktopLight": "agent-console-be4cc688-light.svg",
+    "mobileDark": "agent-console-be4cc688-mobile-dark.svg",
+    "mobileLight": "agent-console-be4cc688-mobile-light.svg"
   }
 }
